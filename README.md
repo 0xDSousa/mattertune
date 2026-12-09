@@ -43,7 +43,7 @@ flowchart LR
 ## Requirements
 
 - Linux desktop with session D-Bus and MPRIS (tested on Ubuntu)
-- Spotify desktop app (or another MPRIS-capable player)
+- Spotify desktop app (or another MPRIS-capable player) — **avoid the Spotify Snap package**; use the official `.deb` (`spotify-client`) or Flatpak (`com.spotify.Client`) instead (see [Troubleshooting](#troubleshooting))
 - Python 3.10+
 - A Mattermost personal access token and your Mattermost user ID
 
@@ -185,6 +185,29 @@ Run Mattertune automatically in the background with your graphical desktop sessi
 ```
 
 ## Troubleshooting
+
+<details>
+<summary><strong>Avoid the Spotify Snap package (MPRIS signals blocked by AppArmor)</strong></summary>
+
+The Spotify Snap runs under strict AppArmor confinement whose `mpris` profile restricts outgoing `PropertiesChanged` signals to `peer=(name=org.freedesktop.DBus, ...)`. On systems running `dbus-broker`, those signals are silently dropped (`apparmor="DENIED" ... interface="org.freedesktop.DBus.Properties" method="PropertiesChanged" mask="send"`), which breaks signal-driven MPRIS listeners like Mattertune and GNOME Shell's media controls.
+
+You can check if you are hitting this with:
+
+```bash
+journalctl --since "5 minutes ago" --no-pager | grep -iE 'apparmor.*mpris|mpris.*DENIED'
+```
+
+**Recommended fix:** Replace the Snap with Spotify's official `.deb` package (`spotify-client`) or the Flatpak (`com.spotify.Client`):
+
+```bash
+sudo snap remove spotify
+# Then install via Spotify's official APT repo (https://www.spotify.com/download/linux/):
+sudo apt update && sudo apt install -y spotify-client
+# Or via Flatpak:
+flatpak install flathub com.spotify.Client
+```
+
+</details>
 
 <details>
 <summary><strong>Player is not detected on session D-Bus</strong></summary>
