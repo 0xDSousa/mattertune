@@ -59,7 +59,7 @@ sudo apt install python3-requests python3-dbus python3-gi
 1. **Clone and configure:**
 
    ```bash
-   git clone git@github.com:0xDSousa/mattertune.git
+   git clone https://github.com/0xDSousa/mattertune.git
    cd mattertune
    cp .env.example .env
    chmod 600 .env
