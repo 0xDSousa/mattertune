@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/0xDSousa/mattertune/actions/workflows/ci.yml"><img src="https://github.com/0xDSousa/mattertune/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+" />
   <img src="https://img.shields.io/badge/platform-Linux%20(MPRIS%20D--Bus)-FCC624?style=flat-square&logo=linux&logoColor=black" alt="Linux MPRIS D-Bus" />
   <img src="https://img.shields.io/badge/license-MIT-1DB954?style=flat-square" alt="MIT License" />
