@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Mattertune — Live Spotify &amp; MPRIS now-playing status for Mattermost on Linux" width="100%" />
+  <img src="assets/banner.svg" alt="Mattertune: Live Spotify &amp; MPRIS now-playing status for Mattermost on Linux" width="100%" />
 </p>
 
 <p align="center">
@@ -22,15 +22,15 @@
 
 ---
 
-**Mattertune** listens to your Linux desktop session D-Bus and keeps your Mattermost custom status effortlessly in sync with whatever is playing in Spotify (or any MPRIS-compatible media player).
+**Mattertune** listens to your Linux desktop session D-Bus and keeps your Mattermost custom status in sync with whatever is playing in Spotify (or any MPRIS-compatible media player).
 
 ## Features
 
-- **Signal-driven, zero polling** — reacts immediately to MPRIS `PropertiesChanged` and `NameOwnerChanged` signals over session D-Bus instead of spawning `playerctl` in a loop.
-- **Built for real-world Spotify quirks** — debounces bursty metadata changes, confirms transient startup service switches before clearing status, and reconciles periodically while playing.
-- **Smart emoji fallback** — tries your preferred workspace emoji (e.g. `spotify`) and automatically falls back to a built-in emoji (`musical_note`) if Mattermost rejects it.
-- **Fully configurable** — customize your Mattermost URL, MPRIS player (`spotify`, `vlc`, `ncspot`, etc.), status format template, album visibility, max length, timeouts, and exit cleanup behavior.
-- **Desktop & `systemd --user` ready** — zero-dependency `.env` loading, `--check-config` validation, and clean `SIGINT`/`SIGTERM` shutdown that clears your status when you log out or stop the service.
+- **Signal-driven, zero polling:** reacts immediately to MPRIS `PropertiesChanged` and `NameOwnerChanged` signals over session D-Bus instead of spawning `playerctl` in a loop.
+- **Handles Spotify quirks:** debounces bursty metadata changes, confirms transient startup service switches before clearing status, and reconciles periodically while playing.
+- **Emoji fallback:** tries your preferred workspace emoji (e.g. `spotify`) and falls back to a built-in emoji (`musical_note`) if Mattermost rejects it.
+- **Configurable:** set your Mattermost URL, MPRIS player (`spotify`, `vlc`, `ncspot`, etc.), status format template, album visibility, max length, timeouts, and exit cleanup behavior.
+- **Desktop and `systemd --user` ready:** zero-dependency `.env` loading, `--check-config` validation, and clean `SIGINT`/`SIGTERM` shutdown that clears your status when you log out or stop the service.
 
 ## How It Works
 
@@ -44,7 +44,7 @@ flowchart LR
 ## Requirements
 
 - Linux desktop with session D-Bus and MPRIS (tested on Ubuntu)
-- Spotify desktop app (or another MPRIS-capable player) — **avoid the Spotify Snap package**; use the official `.deb` (`spotify-client`) or Flatpak (`com.spotify.Client`) instead (see [Troubleshooting](#troubleshooting))
+- Spotify desktop app (or another MPRIS-capable player). **Avoid the Spotify Snap package**; use the official `.deb` (`spotify-client`) or Flatpak (`com.spotify.Client`) instead (see [Troubleshooting](#troubleshooting))
 - Python 3.10+
 - A Mattermost personal access token and your Mattermost user ID
 
@@ -117,9 +117,9 @@ All settings can be configured via environment variables or a `.env` file (shell
 
 | Variable | Required | Default | Description |
 | --- | :---: | --- | --- |
-| `MM_URL` | **Yes** | — | Mattermost server base URL (e.g. `https://mattermost.example.com`) |
-| `MM_TOKEN` | **Yes** | — | Mattermost personal access token |
-| `MM_USER_ID` | **Yes** | — | Mattermost user ID |
+| `MM_URL` | **Yes** | *(none)* | Mattermost server base URL (e.g. `https://mattermost.example.com`) |
+| `MM_TOKEN` | **Yes** | *(none)* | Mattermost personal access token |
+| `MM_USER_ID` | **Yes** | *(none)* | Mattermost user ID |
 | `MM_STATUS_EMOJI` | No | `musical_note` | Preferred custom status emoji name |
 | `MM_FALLBACK_EMOJI` | No | `musical_note` | Fallback emoji if Mattermost rejects `MM_STATUS_EMOJI` |
 | `MATTERTUNE_PLAYER` | No | `spotify` | MPRIS player name (e.g. `spotify`, `vlc`, `ncspot`) or full `org.mpris.MediaPlayer2.*` bus name |
